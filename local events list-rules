@@ -1,0 +1,107 @@
+{
+    "events": [
+        {
+            "timestamp": "2026-02-20T14:26:37.515631+00:00",
+            "type": "ExecutionStarted",
+            "id": 1,
+            "previousEventId": 0,
+            "executionStartedEventDetails": {
+                "input": "{\"tenantId\": \"tenant1\", \"taskId\": \"demo-task\"}",
+                "inputDetails": {
+                    "truncated": false
+                },
+                "roleArn": "arn:aws:iam::000000000000:role/cron-orchestrator-local-sfn-role"
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:26:37.517865+00:00",
+            "type": "TaskStateEntered",
+            "id": 2,
+            "previousEventId": 0,
+            "stateEnteredEventDetails": {
+                "name": "GetTaskDefinition",
+                "input": "{\"tenantId\":\"tenant1\",\"taskId\":\"demo-task\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:26:37.518971+00:00",
+            "type": "LambdaFunctionScheduled",
+            "id": 3,
+            "previousEventId": 2,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:eu-west-1:000000000000:function:cron-orchestrator-local-get-task",
+                "input": "{\"tenantId\": \"tenant1\", \"taskId\": \"demo-task\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:26:37.518981+00:00",
+            "type": "LambdaFunctionStarted",
+            "id": 4,
+            "previousEventId": 3
+        },
+        {
+            "timestamp": "2026-02-20T14:26:56.594794+00:00",
+            "type": "LambdaFunctionFailed",
+            "id": 5,
+            "previousEventId": 4,
+            "lambdaFunctionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "[2fcf2f73-ff65-4946-92b7-6253abfa2be7] Timeout while starting up lambda environment for function cron-orchestrator-local-get-task:None"
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:26:58.605347+00:00",
+            "type": "LambdaFunctionScheduled",
+            "id": 6,
+            "previousEventId": 5,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:eu-west-1:000000000000:function:cron-orchestrator-local-get-task",
+                "input": "{\"tenantId\": \"tenant1\", \"taskId\": \"demo-task\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:26:58.605358+00:00",
+            "type": "LambdaFunctionStarted",
+            "id": 7,
+            "previousEventId": 6
+        },
+        {
+            "timestamp": "2026-02-20T14:27:17.335999+00:00",
+            "type": "LambdaFunctionFailed",
+            "id": 8,
+            "previousEventId": 7,
+            "lambdaFunctionFailedEventDetails": {
+                "error": "Exception",
+                "cause": "[5f5a0579-9397-4b82-8dc2-de35cceebfa7] Timeout while starting up lambda environment for function cron-orchestrator-local-get-task:None"
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:27:21.342420+00:00",
+            "type": "LambdaFunctionScheduled",
+            "id": 9,
+            "previousEventId": 8,
+            "lambdaFunctionScheduledEventDetails": {
+                "resource": "arn:aws:lambda:eu-west-1:000000000000:function:cron-orchestrator-local-get-task",
+                "input": "{\"tenantId\": \"tenant1\", \"taskId\": \"demo-task\"}",
+                "inputDetails": {
+                    "truncated": false
+                }
+            }
+        },
+        {
+            "timestamp": "2026-02-20T14:27:21.342434+00:00",
+            "type": "LambdaFunctionStarted",
+            "id": 10,
+            "previousEventId": 9
+        }
+    ]
+}

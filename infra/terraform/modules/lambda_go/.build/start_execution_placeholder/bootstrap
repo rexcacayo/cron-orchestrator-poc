@@ -1,0 +1,5 @@
+#!/bin/sh
+echo "PLACEHOLDER bootstrap for cron-orchestrator-local-start-execution"
+echo "Input: $1"
+# Mantén el proceso vivo un instante para ver logs si invocas
+exit 0

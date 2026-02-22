@@ -1,0 +1,44 @@
+{
+  "Comment": "Cron Orchestrator POC",
+  "StartAt": "GetTaskDefinition",
+  "States": {
+    "GetTaskDefinition": {
+      "Type": "Task",
+      "Resource": "${get_task_lambda_arn}",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "RunTarget"
+    },
+    "RunTarget": {
+      "Type": "Task",
+      "Resource": "${run_task_lambda_arn}",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "NotifyFailure"
+        }
+      ],
+      "End": true
+    },
+    "NotifyFailure": {
+      "Type": "Task",
+      "Resource": "${notify_failure_lambda_arn}",
+      "End": true
+    }
+  }
+}
